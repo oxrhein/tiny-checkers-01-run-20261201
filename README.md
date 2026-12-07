@@ -4,19 +4,19 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/oxrhein/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/oxrhein/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
-**A bitboard alpha-beta checkers engine in under 4 KB of Python, stdlib only.**
+**A 4 KB checkers engine in Python, stdlib only.**
 
 `main.py` plays up to 24 games a trial against the house ladder through the
-env at `MAKEFUN_ENV_URL`: iterative deepening with a fixed node budget per
+env at `MAKEFUN_ENV_URL`: iterative deepening to a fixed node budget per
 move (fully deterministic, no clock, no randomness), a transposition table
 shared across the whole trial, killer + history move ordering, principal
 variation search, and a capture-only quiescence so no leaf ever has a
-capture to make. Evaluation is material (man 100, king 130) plus
-piece-square terms and a trade bonus that grows as pieces come off.
+capture to make. Evaluation is material (man 100, king 178) plus
+piece-square terms that push men forward and toward the centre.
 
-Practice trials (local kit, vs the house ladder): Elo 1251 / 1150 / 1104
-on trials 0–2 — beats the depth-6 rung (1087) and splits games with
-depth-8 (1235) and nodes-32k (1285).
+Practice trials (local kit, vs the house ladder): trial 0 Elo 1100
+(7W 15D 2L), trial 1 Elo 1142 (1W 18D 5L), mean 1121 — no losses on
+time at a fixed 50,000 nodes per move.
 
 ## Run it
 
